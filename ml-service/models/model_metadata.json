@@ -1,0 +1,84 @@
+{
+  "model_name": "paysim_rf_v1",
+  "algorithm": "RandomForestClassifier (100 trees)",
+  "trained_at": "2026-12-15T14:00:09+00:00",
+  "sklearn_version": "1.9.1",
+  "dataset": {
+    "name": "PaySim (synthetic mobile-money transactions)",
+    "rows": 6362620,
+    "fraud_rows": 8213,
+    "split": "stratified 70/15/15 train/val/test, seed 42",
+    "train_rows": 4453834,
+    "val_rows": 954393,
+    "test_rows": 954393,
+    "test_fraud_rows": 1232
+  },
+  "features": [
+    "type_code",
+    "log_amount",
+    "log_balance_before",
+    "hour_of_day",
+    "amount_to_balance_ratio",
+    "drains_full_balance",
+    "balance_is_zero"
+  ],
+  "api_inputs": [
+    "type",
+    "amount",
+    "hourOfDay",
+    "senderBalanceBefore"
+  ],
+  "thresholds": {
+    "medium": 0.21749999999999997,
+    "high": 0.43499999999999994
+  },
+  "test": {
+    "roc_auc": 0.9979608966900659,
+    "pr_auc": 0.9959467973735288,
+    "at_high_threshold": {
+      "threshold": 0.43499999999999994,
+      "precision": 1.0,
+      "recall": 0.9959415584415584,
+      "f1": 0.9979666531110206,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.9999947610680296,
+      "confusion_matrix": {
+        "tn": 953161,
+        "fp": 0,
+        "fn": 5,
+        "tp": 1227
+      }
+    },
+    "at_medium_threshold": {
+      "threshold": 0.21749999999999997,
+      "precision": 1.0,
+      "recall": 0.9959415584415584,
+      "f1": 0.9979666531110206,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.9999947610680296,
+      "confusion_matrix": {
+        "tn": 953161,
+        "fp": 0,
+        "fn": 5,
+        "tp": 1227
+      }
+    }
+  },
+  "baselines_on_test": {
+    "always_legit_accuracy": 0.9987091271625002,
+    "rule_transfer_or_cashout_draining_full_balance": {
+      "threshold": 0.5,
+      "precision": 1.0,
+      "recall": 0.9772727272727273,
+      "f1": 0.9885057471264368,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.999970661980966,
+      "confusion_matrix": {
+        "tn": 953161,
+        "fp": 0,
+        "fn": 28,
+        "tp": 1204
+      }
+    }
+  }
+}

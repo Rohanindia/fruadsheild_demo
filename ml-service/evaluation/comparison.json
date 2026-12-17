@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-12-15T13:54:28+00:00",
+  "sklearn_version": "1.9.1",
+  "protocol": "Same 7 features built from the 4 API fields; stratified 70/15/15 split, seed 42; threshold = best F1 on validation (rule baseline is fixed); all metrics on test.",
+  "test_rows": 954393,
+  "test_fraud_rows": 1232,
+  "results": [
+    {
+      "model": "Rule-based baseline",
+      "train_seconds": 0.0,
+      "latency_ms_single": 0.188,
+      "roc_auc": 0.9886363636363636,
+      "pr_auc": 0.9773020652917613,
+      "threshold": 0.5,
+      "precision": 1.0,
+      "recall": 0.9772727272727273,
+      "f1": 0.9885057471264368,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.999970661980966,
+      "confusion_matrix": {
+        "tn": 953161,
+        "fp": 0,
+        "fn": 28,
+        "tp": 1204
+      }
+    },
+    {
+      "model": "Logistic Regression",
+      "train_seconds": 7.8,
+      "latency_ms_single": 2.86,
+      "roc_auc": 0.9996112635650316,
+      "pr_auc": 0.9958396441201223,
+      "threshold": 0.9616399588480656,
+      "precision": 0.9991803278688525,
+      "recall": 0.989448051948052,
+      "f1": 0.9942903752039152,
+      "false_positive_rate": 1.0491407013085931e-06,
+      "accuracy": 0.9999853309904829,
+      "confusion_matrix": {
+        "tn": 953160,
+        "fp": 1,
+        "fn": 13,
+        "tp": 1219
+      }
+    },
+    {
+      "model": "Random Forest",
+      "train_seconds": 112.7,
+      "latency_ms_single": 24.652,
+      "roc_auc": 0.9979608966900659,
+      "pr_auc": 0.9959467973735288,
+      "threshold": 0.43499999999999994,
+      "precision": 1.0,
+      "recall": 0.9959415584415584,
+      "f1": 0.9979666531110206,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.9999947610680296,
+      "confusion_matrix": {
+        "tn": 953161,
+        "fp": 0,
+        "fn": 5,
+        "tp": 1227
+      }
+    },
+    {
+      "model": "Isolation Forest",
+      "train_seconds": 4.9,
+      "latency_ms_single": 11.113,
+      "roc_auc": 0.9027243269070923,
+      "pr_auc": 0.029287506272896984,
+      "threshold": 0.6599223887581778,
+      "precision": 0.10316529894490035,
+      "recall": 0.07142857142857142,
+      "f1": 0.0844124700239808,
+      "false_positive_rate": 0.0008025926365010738,
+      "accuracy": 0.9979997757737117,
+      "confusion_matrix": {
+        "tn": 952396,
+        "fp": 765,
+        "fn": 1144,
+        "tp": 88
+      }
+    },
+    {
+      "model": "Gradient Boosting (HGB)",
+      "train_seconds": 25.3,
+      "latency_ms_single": 4.166,
+      "roc_auc": 0.9991875857204155,
+      "pr_auc": 0.9960387385729665,
+      "threshold": 0.14504222170002193,
+      "precision": 1.0,
+      "recall": 0.9935064935064936,
+      "f1": 0.9967426710097721,
+      "false_positive_rate": 0.0,
+      "accuracy": 0.9999916177088474,
+      "confusion_matrix": {
+        "tn": 953161,
+        "fp": 0,
+        "fn": 8,
+        "tp": 1224
+      }
+    }
+  ]
+}
